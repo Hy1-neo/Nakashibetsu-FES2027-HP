@@ -119,6 +119,43 @@
     });
   });
 
+  /* ---------- PLAYLIST（表示見本：実際の再生・保存はしない） ---------- */
+  document.querySelectorAll('[data-playlist-day]').forEach(function (list) {
+    if (list.children.length) return; /* DAY1 は HTML に仮の行がある */
+    var d = Number(list.getAttribute('data-playlist-day'));
+    artists.filter(function (a) { return a.day === d; }).forEach(function (a, i) {
+      var li = document.createElement('li');
+      li.className = 'pl-track';
+      li.innerHTML = '<span class="pl-track__no"></span><span class="pl-track__body"><span class="pl-track__ttl">曲目は近日公開</span><span class="pl-track__artist"></span></span><span class="pl-track__time">--:--</span>';
+      li.querySelector('.pl-track__no').textContent = i + 1;
+      li.querySelector('.pl-track__artist').textContent = a.name;
+      list.appendChild(li);
+    });
+  });
+  var plTabs = document.querySelectorAll('.pl-tab');
+  var plNames = { spotify: 'Spotify', apple: 'Apple Music' };
+  function setSvc(btn) {
+    var svc = btn.getAttribute('data-svc');
+    plTabs.forEach(function (t) {
+      var on = t === btn;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    document.querySelectorAll('.pl-card').forEach(function (c) { c.setAttribute('data-svc', svc); });
+    document.querySelectorAll('[data-svc-label]').forEach(function (el) { el.textContent = plNames[svc]; });
+    document.querySelectorAll('[data-svc-save]').forEach(function (el) { el.textContent = plNames[svc] + 'で保存'; });
+  }
+  plTabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { setSvc(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var n = plTabs[(i + (e.key === 'ArrowRight' ? 1 : plTabs.length - 1)) % plTabs.length];
+      n.focus(); setSvc(n);
+    });
+  });
+  if (plTabs.length) setSvc(plTabs[0]);
+
   /* ---------- スクロールでふわっと表示 ---------- */
   var items = document.querySelectorAll('.reveal');
   if (!reduced && 'IntersectionObserver' in window) {

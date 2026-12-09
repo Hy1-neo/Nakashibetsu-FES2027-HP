@@ -50,7 +50,9 @@
 ### アーティスト
 - 情報は **`shared/data/artists.js` の1か所だけ** で管理。ここを書き換えると A・B のトップと ARTIST ページに反映される。
 - 写真は `shared/images/artists/` に「番号_名前.jpg」（例 `01_MINMI.jpg`）で置く。`.webp` `.png` も自動で探す。
-  写真がない場合は自動で「PHOTO COMING SOON」の仮画像になる。
+  本人写真がない場合は artists.js の `image` に書いた **イメージ写真**（`仮_artist_01.webp` など・ご本人ではない）を表示し、左上に「IMAGE」の印、一覧の下に「※写真はイメージです（ご本人ではありません）」を出す。
+  本人写真を置けば自動でそちらが優先され、IMAGE の印も消える。イメージ写真も無い場合は「PHOTO COMING SOON」の仮画像。
+  写真の枠は A・B とも傾けずに水平。
 - 表示は正方形（`object-fit: cover`、`object-position: center top`＝顔が切れにくい上寄せ）。
 - CC ライセンスの写真を使う場合は artists.js の `credit` に「作者 / ライセンス」を書く（ARTIST ページに小さく表示される）。
 
@@ -119,13 +121,13 @@
 - 見出し：英語を大きく、その下に日本語を小さく（例：`LINEUP` ／ ラインナップ）
 - 構成の特徴
   - ローディング画面（白地にロゴ・約1.5秒で消える。JS が動かなくても CSS で自動的に消える）
-  - ファーストビューは昼の野外フェスの写真をつないだ動画（muted / autoplay / loop / playsinline / poster）
+  - ファーストビューはキャンプ・音楽・野外フェスの実写動画をつないだ動画（muted / autoplay / loop / playsinline / poster）
     - `prefers-reduced-motion: reduce` の人には動画を止めて静止画
   - 白い固定ヘッダー。ロゴ左上、メニューはドロップダウングループ（ABOUT／GUIDE／ARTIST）＋単独リンク（TICKET／ACCESS）。**スマホは全画面メニュー（ハンバーガー）**
   - 右下に常に浮かぶ丸い「TICKET」ボタン（切り替えバーは左下なので重ならない）
-  - NEWS カード3件＋View More、LINEUP（DAY1／DAY2 ブロック）、AREA（写真＋緑の見出し）、写真が流れる帯＋AFTER MOVIE、TICKET（ミントの帯に青いチケット型カード）、SPONSOR ランク別仮枠
+  - NEWS カード3件＋View More、LINEUP（DAY1／DAY2 ブロック）、PLAYLIST（Spotify／Apple Music のタブ＋DAY1 緑・DAY2 青のプレイリストカード。**表示見本**で実際の再生はしない。DAY2 の曲リストは artists.js の名前から自動で作り、曲名は「曲目は近日公開」。公開時は各サービスの公式埋め込みプレーヤーに差し替える）、AREA（写真＋緑の見出し）、写真が流れる帯＋AFTER MOVIE、TICKET（ミントの帯に青いチケット型カード）、SPONSOR ランク別仮枠
   - スクロールでふわっと現れる動き（IntersectionObserver＋CSS の transform/opacity のみ。軽く）
-- トップ構成：ローディング → 動画FV → NEWS → ABOUT → LINEUP → PROGRAM → AREA → 写真の帯＋AFTER MOVIE → TICKET → ACCESS → SUPPORT＋SPONSOR → フッター
+- トップ構成：ローディング → 動画FV → NEWS → ABOUT → LINEUP → PLAYLIST → PROGRAM → AREA → 写真の帯＋AFTER MOVIE → TICKET → ACCESS → SUPPORT＋SPONSOR → フッター
 - ファイル：`pattern-b/css/style.css` `pattern-b/js/main.js` `pattern-b/images/` `pattern-b/videos/仮_hero.mp4`
 
 ---
@@ -154,9 +156,9 @@ demo/
 ## 5. 現在の状態（仮置きのもの）
 
 - ロゴ：`shared/images/仮_logo.png` は制作側の仮ロゴ。
-- アーティスト写真：全員未配置（「PHOTO COMING SOON」表示）。
+- アーティスト写真：本人写真は全員未配置。Unsplash のライブ写真をイメージとして表示中（ご本人ではない）。
 - 写真・動画：Unsplash / Pexels のフリー素材（`素材クレジット.md`。作者名は要確認）。
-  パターンBの動画は、Unsplash の写真6枚にゆっくりズームする動きを付けてつないだもの（実際のフェス映像ではない）。
+  パターンBの動画は、Pexels の実写動画5本（テントの朝・海辺のキャンプ・ギターを弾く仲間・ステージのある野外フェス会場の空撮・手を挙げる観客）をつないだ約16秒の映像（DOTOPIA の映像ではない）。
 - リンク先が `#` のもの：NEWS の各記事と View More、SNS アイコン、プライバシーポリシー、AFTER MOVIE、チケット購入ボタン（販売開始前）。
 - NEWS の日付は仮（2026.12.10）。依頼書の例「出演アーティスト第1弾は近日発表」は、アーティストを掲載済みのため「第1弾を発表しました」にしている。
 - Google マップは `https://www.google.com/maps?q=住所&output=embed` の埋め込み（APIキー不要）。
