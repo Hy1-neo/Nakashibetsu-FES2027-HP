@@ -1,6 +1,7 @@
 /* ==========================================================================
    DOTOPIA（仮称）公式HP デモ ― パターンA
-   - スマホのハンバーガーメニュー
+   - 上部メニュー（ハンバーガーなし）・ヘッダーの背景切り替え
+   - スクロールで現れる動き・写真の視差
    - 出演アーティスト一覧の表示（shared/data/artists.js から）
    - ページトップボタン
    - 問い合わせフォームの入力チェック（送信はしない）
@@ -8,31 +9,26 @@
 (function () {
   'use strict';
 
-  /* ---------- ハンバーガーメニュー ---------- */
-  var btn = document.querySelector('.menu-btn');
-  var nav = document.getElementById('gnav');
-  if (btn && nav) {
-    var setOpen = function (open) {
-      btn.setAttribute('aria-expanded', String(open));
-      btn.querySelector('.menu-btn__label').textContent = open ? 'CLOSE' : 'MENU';
-      nav.classList.toggle('is-open', open);
-      document.body.classList.toggle('menu-open', open);
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- ヘッダー（トップの写真の上では透明、スクロールで背景を付ける） ---------- */
+  var header = document.querySelector('.site-header');
+  var isIndex = document.body.classList.contains('page-index');
+  if (header) {
+    var onHeader = function () {
+      var top = window.scrollY < 40;
+      header.classList.toggle('is-top', isIndex && top);
+      header.classList.toggle('is-scrolled', !top);
     };
-    btn.addEventListener('click', function () {
-      setOpen(btn.getAttribute('aria-expanded') !== 'true');
-    });
-    nav.addEventListener('click', function (e) {
-      if (e.target.closest('a')) setOpen(false);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        btn.focus();
-      }
-    });
-    window.matchMedia('(min-width: 1080px)').addEventListener('change', function (mq) {
-      if (mq.matches) setOpen(false);
-    });
+    window.addEventListener('scroll', onHeader, { passive: true });
+    onHeader();
+  }
+
+  /* ---------- 上部メニュー：今いるページのボタンが見えるようにスクロール（スマホ） ---------- */
+  var current = document.querySelector('.gnav__link[aria-current="page"]');
+  var list = document.querySelector('.gnav__list');
+  if (current && list && list.scrollWidth > list.clientWidth) {
+    list.scrollLeft = current.parentNode.offsetLeft - list.clientWidth / 2 + current.offsetWidth / 2;
   }
 
   /* ---------- 出演アーティスト ---------- */
@@ -74,6 +70,40 @@
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+  }
+
+  /* ---------- スクロールでぽんっと出る動き ---------- */
+  document.querySelectorAll('.block, .day-cards, .areas, .tickets, .artist-grid, .purposes, .sponsor-logos').forEach(function (el) {
+    el.classList.add('reveal');
+  });
+  var targets = document.querySelectorAll('.reveal, .sec-title');
+  if (reduce || !('IntersectionObserver' in window)) {
+    targets.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- コラージュ写真の視差（スクロールに合わせて少しずれる） ---------- */
+  var para = document.querySelectorAll('[data-parallax]');
+  if (para.length && !reduce) {
+    var ticking = false;
+    var update = function () {
+      para.forEach(function (el) {
+        var r = el.parentNode.getBoundingClientRect();
+        var center = r.top + r.height / 2 - window.innerHeight / 2;
+        el.style.setProperty('--py', (center * parseFloat(el.getAttribute('data-parallax'))).toFixed(1) + 'px');
+      });
+      ticking = false;
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
   }
 
   /* ---------- 無効ボタン（販売開始前） ---------- */

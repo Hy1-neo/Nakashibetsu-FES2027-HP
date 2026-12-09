@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="PHOTO COMING SOON">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2b3a4d"/>
-      <stop offset="1" stop-color="#151f2c"/>
+      <stop offset="0" stop-color="#e9f1f0"/>
+      <stop offset="1" stop-color="#d3e3e0"/>
     </linearGradient>
   </defs>
   <rect width="600" height="600" fill="url(#g)"/>
   <!-- 人物シルエット -->
-  <circle cx="300" cy="215" r="92" fill="#4a5b70"/>
-  <path d="M120 600 C120 430 200 345 300 345 C400 345 480 430 480 600 Z" fill="#4a5b70"/>
-  <rect x="0" y="470" width="600" height="130" fill="rgba(14,23,38,0.72)"/>
-  <text x="300" y="528" text-anchor="middle" font-family="Montserrat, 'Bebas Neue', Arial, sans-serif" font-weight="700" font-size="40" letter-spacing="4" fill="#ffffff">PHOTO</text>
-  <text x="300" y="570" text-anchor="middle" font-family="Montserrat, 'Bebas Neue', Arial, sans-serif" font-weight="700" font-size="28" letter-spacing="6" fill="#b8c2cf">COMING SOON</text>
+  <circle cx="300" cy="215" r="92" fill="#b3c8c4"/>
+  <path d="M120 600 C120 430 200 345 300 345 C400 345 480 430 480 600 Z" fill="#b3c8c4"/>
+  <rect x="0" y="470" width="600" height="130" fill="rgba(46,52,54,0.55)"/>
+  <text x="300" y="528" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="40" letter-spacing="4" fill="#ffffff">PHOTO</text>
+  <text x="300" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="26" letter-spacing="6" fill="#ffffff">COMING SOON</text>
 </svg>
