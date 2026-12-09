@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>デザイン案の選択 | DOTOPIA（仮称）公式HP デモ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* 選択画面専用（A・B のCSSとは別） */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      color: #1A2733; background: #E9EEF1; line-height: 1.7;
+    }
+    .wrap { width: min(100% - 32px, 1040px); margin: 0 auto; padding: 40px 0 56px; }
+    .logo { width: min(80%, 380px); height: auto; margin: 0 auto; display: block; }
+    h1 { text-align: center; font-size: 17px; margin: 22px 0 4px; }
+    .lead { text-align: center; font-size: 13px; color: #5B6875; margin: 0 0 28px; }
+    .cards { display: grid; gap: 20px; }
+    @media (min-width: 760px) { .cards { grid-template-columns: 1fr 1fr; gap: 28px; } }
+    .card {
+      display: flex; flex-direction: column; overflow: hidden;
+      background: #fff; border-radius: 16px; color: inherit; text-decoration: none;
+      box-shadow: 0 8px 28px rgba(26, 39, 51, .12);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .card:hover, .card:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 36px rgba(26, 39, 51, .2); }
+    .card:focus-visible { outline: 3px solid #2A8FC7; outline-offset: 3px; }
+    .thumb { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .swatch { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .9); }
+    .swatch i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .12); }
+    .body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .tag { font: 800 30px/1 Montserrat, sans-serif; letter-spacing: .04em; margin: 0; }
+    .card--a .tag { color: #1E4D3B; }
+    .card--b { background: #0E1726; color: #fff; }
+    .card--b .tag { color: #21B8C4; }
+    .desc { font-weight: 700; font-size: 15px; margin: 0; }
+    .sub { font-size: 13px; margin: 0; color: #5B6875; }
+    .card--b .sub { color: #B8C2CF; }
+    .go { margin-top: auto; padding-top: 10px; font: 700 14px/1 Montserrat, sans-serif; letter-spacing: .06em; }
+    .card--a .go { color: #D9434B; }
+    .card--b .go { color: #F0456A; }
+    .howto { margin: 32px auto 0; max-width: 720px; font-size: 13px; color: #5B6875; background: #fff; border-radius: 12px; padding: 16px 20px; }
+    .howto strong { color: #1A2733; }
+    .howto ul { margin: 6px 0 0; padding-left: 1.2em; }
+    footer { text-align: center; font-size: 12px; color: #5B6875; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <img class="logo" src="shared/images/仮_logo.png" alt="DOTOPIA（仮称）道東の楽園フェス" width="713" height="191">
+    <h1>公式HP デザイン案（デモ）</h1>
+    <p class="lead">見比べたいパターンを選んでください。</p>
+
+    <div class="cards">
+      <a class="card card--a" href="pattern-a/index.html">
+        <div class="thumb">
+          <img src="shared/images/仮_thumb_a.webp" alt="パターンA トップページの見本画像" width="1200" height="750">
+          <span class="swatch" aria-hidden="true"><i style="background:#FFFFFF"></i><i style="background:#1E4D3B"></i><i style="background:#2A8FC7"></i><i style="background:#D9434B"></i></span>
+        </div>
+        <div class="body">
+          <p class="tag">PATTERN A</p>
+          <p class="desc">白基調・落ち着いた情報重視</p>
+          <p class="sub">写真と大きなボタンで強弱をつけた、読みやすいレイアウト。チケットページの情報整理を重視。</p>
+          <span class="go">パターンAを見る →</span>
+        </div>
+      </a>
+      <a class="card card--b" href="pattern-b/index.html">
+        <div class="thumb">
+          <img src="shared/images/仮_thumb_b.webp" alt="パターンB トップページの見本画像" width="1200" height="750">
+          <span class="swatch" aria-hidden="true"><i style="background:#0E1726"></i><i style="background:#21B8C4"></i><i style="background:#F0456A"></i><i style="background:#FFFFFF"></i></span>
+        </div>
+        <div class="body">
+          <p class="tag">PATTERN B</p>
+          <p class="desc">動画で始まる・濃い色で迫力重視</p>
+          <p class="sub">全画面の動画とスクロールの動きで、フェスの熱気を伝えるレイアウト。</p>
+          <span class="go">パターンBを見る →</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="howto">
+      <strong>見比べ方</strong>
+      <ul>
+        <li>各ページの左下にある「A｜B」ボタンで、もう一方のパターンの同じページへ移動できます。</li>
+        <li>キーボードの「A」「B」キーでも切り替えられます。</li>
+        <li>「選択画面へ」でこの画面に戻ります。</li>
+      </ul>
+    </div>
+    <footer><small>デモ確認用（非公開）｜© DOTOPIA 実行委員会</small></footer>
+  </main>
+</body>
+</html>
